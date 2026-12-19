@@ -10,8 +10,7 @@
 - Toolchain verified with flutter doctor (no issues).
 
 ## In progress
-- Confirm default app runs on emulator.
-- Fill in docs files and commit.
+- Commit and push docs.
 
 ## Pending
 All feature milestones from step 2 onward (database first).
@@ -20,4 +19,5 @@ All feature milestones from step 2 onward (database first).
 None.
 
 ## Testing status
-Default counter app confirmed running.
+No automated tests written. Default counter app confirmed running on
+emulator-5554 (Android 15), + button works (verified by owner, 2026-12-19).
