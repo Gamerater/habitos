@@ -21,7 +21,7 @@ Dependencies are added in the task that first uses them.
 - OS: Windows 11
 - Local path: D:\Projects\habitOS\habitos
 - Remote: https://github.com/Gamerater/habitos (branch: main)
-- Application ID: TO BE CONFIRMED
+- Application ID: - com.habitOS.habitos (confirmed by owner, 2026-12-19; mixed case kept deliberately)
 
 ## Folder structure (created in initial commit; contents still empty)
 lib/main.dart
