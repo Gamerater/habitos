@@ -19,5 +19,12 @@
 None known. See KNOWN_ISSUES.md.
 
 ## Testing status
-Written, not yet run: test/core/utilities/local_date_test.dart, test/core/database/habit_repository_test.dart.
-No UI tests. Default counter app was confirmed running before Stage 1.
+34 unit tests pass (date helpers, weekday masks, database constraints, repository rules).
+No UI tests. No migration tests yet (only schema v1 exists).
+
+## Verified (2026-12-20, by owner)
+- build_runner generated app_database.g.dart; flutter analyze clean; flutter test: 34 passed.
+- Android emulator build with the database dependencies succeeds (owner, 2026-12-20).
+
+## Not yet verified
+- AppDatabase.open() on a real device (not called anywhere yet).

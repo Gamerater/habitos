@@ -17,3 +17,6 @@
 - Dependencies added: drift, drift_flutter, path_provider, uuid; dev: drift_dev, build_runner.
 - Behaviour: local SQLite database with habits, versioned schedules and logs; repository enforces schedule and
   one-manual-log-per-day rules.
+- Verified 2026-12-20: build_runner OK, analyze clean, 34 tests pass.
+- Resolved versions: drift 2.36.0, drift_flutter 0.3.1, drift_dev 2.36.0, build_runner 2.17.2, uuid 4.7.0, path_provider 2.1.7.
+- Saved schema v1 to drift_schemas/. build_runner no longer accepts --delete-conflicting-outputs.
