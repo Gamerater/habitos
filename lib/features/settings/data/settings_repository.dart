@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:drift/drift.dart';
 import 'package:habitos/core/database/app_database.dart';
 
 /// Reads and writes the app_settings key-value table.

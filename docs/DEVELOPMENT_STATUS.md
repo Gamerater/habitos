@@ -1,23 +1,26 @@
 # Development Status (updated 2026-12-20)
 
 ## Current milestone
-2. Database and data models. Stage 1 (habits, schedules, logs) verified. Stage 2 (app_settings, schema v2) written.
+3. Design system and reusable components. Stage 3a (fonts and theme) written.
 
 ## Verified (by owner)
-- Stage 1: build_runner OK, flutter analyze clean, 34 tests passed (2026-12-20).
+- Stage 1 (habits, schedules, logs): build, analyze, tests (2026-12-20).
+- Stage 2 (app_settings, schema v2, SettingsRepository, migration test): 47 tests pass in total (2026-12-20).
 - Android emulator build with the database dependencies succeeds (2026-12-20).
 
 ## Awaiting verification (written, not yet run)
-- Stage 2: app_settings table, v1->v2 migration, SettingsRepository, tests.
-  Needs: drift_schemas/drift_schema_v1.json saved BEFORE the code change, v2 dump, generated migration helpers.
+- Stage 3a: bundled fonts, light/dark theme, preview screen, theme tests, new pubspec.yaml.
+- Visual check of the preview screen on the emulator in light and dark mode.
 
 ## Pending
-- Theme and fonts from the Stitch tokens; onboarding UI wired to real data.
+- Stage 3b: Riverpod, open AppDatabase at start-up, onboarding gate, shared widgets (pill, option card, step dots).
+- Onboarding UI wired to real data; icons (shield_lock may not exist in built-in Icons).
 - activity_sessions, quit tables, routines, reminders, reflections.
-- Verify AppDatabase.open() on the emulator (first caller will be app start-up).
+- Verify AppDatabase.open() on the emulator.
 
 ## Known bugs
 None known. See KNOWN_ISSUES.md.
 
 ## Testing status
-Stage 1: 34 unit tests pass. Stage 2 tests written, not yet run. No UI tests.
+47 tests pass (database, repositories, date helpers, migration). Stage 3a tests written, not yet run. No UI tests besides
+the theme smoke test.

@@ -9,7 +9,9 @@ No backend, accounts, cloud, ads or paid APIs. Android first; iOS compatibility 
 - All data stays on-device; core features work fully offline.
 
 ## Stack
-Installed: Flutter, Dart, drift 2.36.0, drift_flutter 0.3.1, path_provider, uuid; dev: drift_dev, build_runner.
+Installed: Flutter, Dart, material_ui (Flutter's Material library, decoupled from the framework; import
+`package:material_ui/material_ui.dart`, NOT `package:flutter/material.dart`), drift 2.36.0, drift_flutter 0.3.1,
+path_provider, uuid; dev: drift_dev, build_runner.
 Planned: Riverpod, fl_chart, flutter_local_notifications, intl.
 Settings storage: the `app_settings` database table (TD-008, approved 2026-12-20). SharedPreferences is NOT used.
 Dependencies are added in the task that first uses them.
@@ -24,7 +26,10 @@ Dependencies are added in the task that first uses them.
 ## Structure (what exists)
 lib/models/ (db_enum.dart, habit_enums.dart)
 lib/core/database/ (app_database.dart + generated .g.dart, converters.dart, tables/*)
-lib/core/constants/setting_keys.dart
+lib/core/constants/ (setting_keys.dart, app_spacing.dart: spacing, radius, motion tokens)
+lib/core/theme/ (app_colors, app_typography, habitos_theme_extensions, app_theme)
+lib/dev/design_preview_screen.dart (TEMPORARY, removed when onboarding is built)
+assets/fonts/ (Newsreader, PlusJakartaSans, RedHatMono static TTFs + OFL licences)
 lib/core/utilities/ (local_date.dart, weekday_mask.dart)
 lib/features/habits/data/habit_repository.dart
 lib/features/settings/data/settings_repository.dart
@@ -36,6 +41,8 @@ Other folders from the original skeleton are still empty.
 See docs/DATABASE_SCHEMA.md (implemented) and docs/DATABASE_SPEC.md (intended design).
 
 ## Design
+Theme: light and dark ColorSchemes from the Stitch tokens; extra roles (accent, success, warning, negative) in
+HabitOsColors; fonts bundled (no network). Default theme mode follows the system setting.
 Source of truth: Google Stitch designs in docs/design/. Onboarding: 4 steps (welcome + optional name and date of
 birth, focus areas, starter habits, daily rhythm). Name and date of birth are optional, stored locally in
 app_settings, used for greetings and a birthday message; age is derived, never stored.
@@ -44,3 +51,4 @@ Existing design refinements must be preserved.
 ## Known limitations
 - iOS cannot be built or tested (no Mac).
 - AppDatabase.open() has not yet run on a device (nothing calls it yet).
+- Theme not yet visually checked on the emulator against the Stitch screenshots (preview screen exists for this).

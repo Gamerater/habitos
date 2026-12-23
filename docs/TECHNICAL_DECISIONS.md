@@ -56,3 +56,21 @@
 ## TD-012: SettingsRepository is generic; validation lives with each feature
 - Decision: the repository stores text, bool and string lists. Rules such as name length or "date of birth is not
   in the future" are enforced by the onboarding/profile feature, not by the storage layer.
+
+## TD-013: Use material_ui instead of package:flutter/material.dart
+- Context: this Flutter version ships Material as the separate official package `material_ui` (already in the
+  project template). `package:material_ui/material_ui.dart` replaces `package:flutter/material.dart`.
+- Decision: use material_ui everywhere. Third-party widgets that still import the old library may need
+  `MaterialUiCompatibilityBridge`.
+
+## TD-014: Bundle static fonts instead of google_fonts
+- Problem: the design uses Newsreader, Plus Jakarta Sans, Red Hat Mono; google_fonts downloads at runtime (breaks offline-first).
+- Decision: bundle static TTF instances (made from Google's variable fonts, SIL OFL) in assets/fonts. Newsreader is a
+  single instance at optical size 24, weight 500 (the design uses weight 500 only). Plus Jakarta Sans 400/500/600,
+  Red Hat Mono 500. About 350 KB total.
+- Trade-off: no optical-size adjustment between 30 px and 20 px headings; a new weight needs a new file.
+
+## TD-015: Theme scope
+- Decision: theme only components the designs already use (buttons, card, divider, checkbox). The input decoration
+  theme and others are added with the first screen that needs them (text fields arrive with onboarding step 1).
+  Custom roles live in ThemeExtensions (HabitOsColors, HabitOsTextStyles). Default ThemeMode follows the system.

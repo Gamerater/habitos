@@ -8,5 +8,6 @@
    tables conflict with the "no artificial gamification" principle.
 4. Transitive packages sqlite3_flutter_libs 0.6.0+eol and sqlcipher_flutter_libs 0.7.0+eol came in via drift_flutter.
    Believed harmless; the default app still builds on the emulator.
-5. drift_schemas/drift_schema_v1.json must exist (saved before the v2 code change). If it is missing, the
-   migration test cannot be generated.
+5. lib/dev/design_preview_screen.dart and the temporary HabitOsApp in main.dart are placeholders for checking the
+   theme. Remove when onboarding is built.
+6. Material's `shield_lock` icon is probably not in Flutter's built-in Icons; onboarding step 1 will use the closest icon.

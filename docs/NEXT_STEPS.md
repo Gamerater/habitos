@@ -1,9 +1,9 @@
 # Next Steps
 
-1. Owner: run the Stage 2 steps and report results (dump v1 first, then apply code, dump v2, generate, test).
-2. Owner: provide pubspec.yaml and lib/main.dart (needed for theme work and app start-up).
-3. Theme and design tokens from docs/design/onboarding; bundle Newsreader, Plus Jakarta Sans, Red Hat Mono.
-4. Add flutter_riverpod; open AppDatabase at start-up; first-launch gate using onboarding_completed.
-5. Onboarding UI with real data: settings (name, date of birth, times, reminders flag, focus areas) and real
-   habits from starter picks.
-6. Then activity_sessions (timer) and quit tables.
+1. Owner: run the Stage 3a steps; check the preview screen on the emulator in light and dark mode against the
+   Stitch screenshots; report differences.
+2. Stage 3b: add flutter_riverpod; open AppDatabase at start-up; first-launch gate using onboarding_completed;
+   shared widgets (option card, pill, step dots) in lib/shared/widgets.
+3. Onboarding UI with real data (settings from app_settings, real habits from starter picks). Needs the starter
+   habit definitions (tracking type, target, schedule) and the quit-habit start semantics.
+4. Then activity_sessions (timer) and quit tables.
